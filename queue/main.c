@@ -1,10 +1,15 @@
 #include "queue.h"
 #include <stdio.h>
 
+int *m(void) {
+  int x = 5;
+  return &x;
+}
+
 int main(void) {
   // queue_create viene de queue.h y no de queue.c puesto
   // que el compilador no conoce la implementacion.
-  Queue *q = queue_create(8);
+  Queue *q;
   if (!q) {
     fprintf(stderr, "error: queue_create failed\n");
     return 1;
